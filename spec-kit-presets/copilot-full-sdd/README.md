@@ -14,7 +14,9 @@ before writing files, uses the resolved template only for new specs, preserves
 unrelated content in an explicitly selected existing spec, and sets the active
 feature only after saving the spec. Its quality checklist and validation flow
 remain unchanged. The `converge` command also avoids appending work already
-covered by unchecked tasks. Script metadata and portable command references
+covered by unchecked tasks. The `clarify` command integrates, saves, and validates
+each accepted answer before asking the next question. Script metadata and
+portable command references
 remain for Specify to render for the project.
 This is a Specify preset, not a `copilot plugin` package.
 
