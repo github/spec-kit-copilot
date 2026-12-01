@@ -118,9 +118,9 @@ each preset with its own compatible CLI. Leaving `FULL_SPECIFY_BIN` unset skips
 only Full's real-CLI checks, even when `SPECIFY_BIN` is set for Lean.
 Set `FULL_PRESET_ARCHIVE` to a local release zip for archive verification.
 Set `FULL_CORE_SOURCE` to a checkout of the pinned Spec Kit source for
-source comparison against pinned Git blob IDs. Seven commands must exactly match
+source comparison against pinned Git blob IDs. Six commands must exactly match
 core with only the enumerated hook-related deletions and no added bytes. For
-`specify` and `converge`, the tests verify both the hook-stripped upstream
+`specify`, `clarify`, and `converge`, the tests verify both the hook-stripped upstream
 baseline and the reviewed downstream version. The `specify` quality workflow
 must still match core exactly.
 Digest, source, and archive comparisons use the same CRLF-to-LF
