@@ -27,11 +27,11 @@ FORBIDDEN = (
     "hooks.before_", "hooks.after_", "Extension Hooks",
     "Mandatory Post-Execution Hooks", "before_specify",
 )
-# Reviewed command bodies: hook-stripped core, plus the specify and converge safeguards.
+# Reviewed command bodies: hook-stripped core, plus specify, clarify, and converge safeguards.
 REVIEWED_SHA256 = {
     "constitution": "775a220b62d7d59b8740df9f01b36465478cea511e619d21ae3d558599946143",
     "specify": "bb1543d4527e9edf336fca129277eeb40c76a52ee2980a5ce0366ae131cb76ce",
-    "clarify": "dcae481e2a2934576ee9ba8278c37b6d911d423b2087fbd456b48d8619ba21c6",
+    "clarify": "04c77991cf14680ad15e052213ad1cc00fd1959a7a2848e7a3ec66771f52e391",
     "plan": "018293a3440991384ff13b7c5b1bc328d652296fa6304db8c5ad93f9df31605f",
     "tasks": "acd75ba6d4a46704cd2fea7a05bb7578533a9e0b283b14c6140a28c8cd0a22a6",
     "analyze": "e03e7c94a7253d2537fab197e5f2365a7ed9b9cdc6ef8fbec9d3c2663a7c9588",
@@ -40,6 +40,7 @@ REVIEWED_SHA256 = {
     "converge": "68948b28e9ee57861e1c052bb30a4fdc9846fa40f97b621d6ed31e01984a4a98",
 }
 HOOK_STRIPPED_BASELINE_SHA256 = {
+    "clarify": "dcae481e2a2934576ee9ba8278c37b6d911d423b2087fbd456b48d8619ba21c6",
     "specify": "090c4af532316e6529373e722d7957bec2f27cd74b3f18d525fdbeeaa1aae320",
     "converge": "2a3cbec425ccf205e7d048f0629584f0d3242d2b92402da196a0c3022198c79e",
 }
