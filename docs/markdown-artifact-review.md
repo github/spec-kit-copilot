@@ -129,9 +129,8 @@ npm --prefix $reader audit --audit-level=low --ignore-scripts
 Both package lockfiles must use public `registry.npmjs.org` HTTPS tarball URLs
 and SHA-512 integrity for every dependency. Regenerate against that registry,
 not a user- or organization-configured mirror, and retain the package-contract
-checks. The reader temporarily overrides `minimatch` to 11.0.1 to address
-GHSA-g3hv-75wg-m249 until its lint dependencies accept the patched major; do not
-replace this with an audit exemption or an ESLint downgrade.
+checks. The reader temporarily overrides `minimatch` to 11.0.10 until its
+lint dependencies accept the newer major version.
 
 After dependency or lockfile updates, rebuild and verify both packaged payloads
 with this toolchain. The source fingerprint includes the lockfile, so tooling-only
