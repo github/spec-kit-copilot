@@ -17,7 +17,7 @@ export const depsRecoveryActions = [
     {
         name: "runNpmDiagnostics",
         description:
-            "Ask the Copilot agent to diagnose and repair a failed `npm install` for the wizard canvas's js-yaml dependency. The agent will inspect `~/.npmrc`, ask about the user's org's approved feed / CA / proxy, propose a minimal config change, retry the install, and call `refreshEnvironment` when the install succeeds. Use this when the boot overlay shows a `deps-install` failure.",
+            "Ask the Copilot agent to diagnose and repair a failed `npm install` for the wizard canvas's js-yaml dependency. The agent will inspect `~/.npmrc`, ask about the user's org's approved feed / CA / proxy, propose a minimal config change, retry the install, and after the install succeeds, ask the user to click Retry install if visible, or close and reopen the canvas otherwise. Use this when the boot overlay shows a `deps-install` failure.",
         inputSchema: {
             type: "object",
             properties: {
