@@ -30,7 +30,7 @@ FORBIDDEN = (
 # Reviewed command bodies: hook-stripped core, plus specify, clarify, and converge safeguards.
 REVIEWED_SHA256 = {
     "constitution": "775a220b62d7d59b8740df9f01b36465478cea511e619d21ae3d558599946143",
-    "specify": "bb1543d4527e9edf336fca129277eeb40c76a52ee2980a5ce0366ae131cb76ce",
+    "specify": "cf0e519f79451968e421562db3e1fe3e1ae46d7537b73cc63fca739df1f5301e",
     "clarify": "04c77991cf14680ad15e052213ad1cc00fd1959a7a2848e7a3ec66771f52e391",
     "plan": "018293a3440991384ff13b7c5b1bc328d652296fa6304db8c5ad93f9df31605f",
     "tasks": "acd75ba6d4a46704cd2fea7a05bb7578533a9e0b283b14c6140a28c8cd0a22a6",

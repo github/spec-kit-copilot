@@ -101,7 +101,10 @@ test("workspacePath appears when provided", () => {
     assert.match(p, /User workspace: \/home\/nicole\/repo/);
 });
 
-test("prompt tells the agent to call refreshEnvironment on success", () => {
+test("prompt uses Retry install on success and preserves the failure loop", () => {
     const p = buildNpmDiagnosticPrompt({ extDir: "/x", errorCode: "UNKNOWN" });
-    assert.match(p, /refreshEnvironment/);
+    assert.doesNotMatch(p, /refreshEnvironment/);
+    assert.match(p, /click Retry install/);
+    assert.match(p, /if visible, or close and reopen the canvas otherwise/);
+    assert.match(p, /If it fails again, capture the new stderr/);
 });

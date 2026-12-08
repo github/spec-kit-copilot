@@ -42,8 +42,8 @@ The agent opens the dashboard in a side panel. See
   feature recorded in `.specify/feature.json`, `clarified` / checklist badges, a
   task-completion progress bar, a pill per stage (done / next / available /
   stale / pending), and a **Run &lt;next stage&gt;** button.
-- **Full core flow, essential and optional** — every card exposes all eight
-  commands: the essential spine (**specify → plan → tasks → implement**) plus the
+- **Full core flow, essential and optional** — the essential spine
+  (**specify → plan → tasks → implement**) plus the
   optional quality gates **clarify** (before plan), **analyze** (after tasks),
   and **checklist**.
 - **Correct ordering, enforced** — clarify/plan/checklist need a current

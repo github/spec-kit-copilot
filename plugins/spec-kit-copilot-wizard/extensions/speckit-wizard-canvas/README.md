@@ -159,8 +159,9 @@ accordingly. The extension registers **13 actions** across four groups:
 - `runNpmDiagnostics` — dispatch a scripted npm-diagnostic prompt to the
   parent session so the Copilot agent walks a checklist (inspect
   `~/.npmrc`, ask about the org's approved feed / CA / proxy, propose a
-  minimal config change, retry the install, call `refreshEnvironment`
-  when done). Wired to the "Diagnose and fix with the agent" button on
+  minimal config change, retry the install, then ask the user to select
+  **Retry install** if visible, or close and reopen the canvas otherwise).
+  Wired to the "Diagnose and fix with the agent" button on
   the boot overlay's deps-error card. See [First-open boot](#first-open-boot).
 
 **UI navigation (push state to a tab):**
@@ -230,15 +231,14 @@ line under the row title, so users see progress instead of a blank
 
 If `npm install` fails (e.g. a corporate TLS-inspecting proxy blocks
 `registry.npmjs.org`), the deps-install row is replaced in-place with
-an error card classifying the failure and offering two buttons:
+an error card classifying the failure and offering **Diagnose and fix with the agent**
+and **Continue**, plus **Retry install** when retry is available:
 
 - **Diagnose and fix with the agent** — dispatches a scripted prompt
   to the Copilot agent (via the `runNpmDiagnostics` canvas action).
   The agent inspects `~/.npmrc`, asks about the user's approved
   internal feed / CA / proxy, proposes a minimal config change, and
-  retries the install. When it succeeds the agent calls
-  `refreshEnvironment`; the boot overlay picks up the new state and
-  animates through the remaining steps.
+  retries the install.
 - **Retry install** — re-runs `installDeps` on the same backend, so
   the same overlay progress + error classification pipeline covers the
   retry too.
@@ -267,15 +267,16 @@ before rerunning a phase. If the state still looks wrong, ask the agent to
 reconcile it against the files on disk and the pipeline you intended; the
 wizard cannot detect or undo the overwritten update automatically.
 
-**First open shows "Spec Kit Wizard cannot start" or an npm error like
+**The first-open recovery overlay reports a registry/network error such as
 `ERR_SSL_SSL/TLS_ALERT_HANDSHAKE_FAILURE`, `ECONNREFUSED`, `ETIMEDOUT`,
 or `403 Forbidden` against `registry.npmjs.org`.**
 
 The first time the canvas opens in a fresh clone or worktree it runs
 `npm install js-yaml` in the extension folder. If your machine can't
 reach the public npm registry — typically due to a corporate proxy,
-egress firewall, or TLS-inspecting appliance — that install fails and
-the wizard refuses to start. This is an npm reachability problem on the
+egress firewall, or TLS-inspecting appliance — and the install fails,
+the Wizard stays open with the recovery overlay. For those registry-reachability
+failures, this is an npm reachability problem on the
 host, not a wizard bug. `package-lock.json` doesn't help here: it only
 pins versions, npm still has to fetch packages from a registry.
 

@@ -1,8 +1,7 @@
 // Canvas actions for deps-error recovery.
 //
 // runNpmDiagnostics — dispatch a scripted prompt to the parent session so
-// the Copilot agent walks the diagnostic + repair checklist and calls the
-// existing `refreshEnvironment` action when done. Fire-and-forget — the
+// the Copilot agent walks the diagnostic + repair checklist. Fire-and-forget — the
 // action returns immediately; the agent's turn shows up in chat.
 //
 // Mirrors the shape of catalog.mjs actions and reuses the shared
@@ -18,7 +17,7 @@ export const depsRecoveryActions = [
     {
         name: "runNpmDiagnostics",
         description:
-            "Ask the Copilot agent to diagnose and repair a failed `npm install` for the wizard canvas's js-yaml dependency. The agent will inspect `~/.npmrc`, ask about the user's org's approved feed / CA / proxy, propose a minimal config change, retry the install, and call `refreshEnvironment` when the install succeeds. Use this when the boot overlay shows a `deps-install` failure.",
+            "Ask the Copilot agent to diagnose and repair a failed `npm install` for the wizard canvas's js-yaml dependency. The agent will inspect `~/.npmrc`, ask about the user's org's approved feed / CA / proxy, propose a minimal config change, retry the install, and after the install succeeds, ask the user to click Retry install if visible, or close and reopen the canvas otherwise. Use this when the boot overlay shows a `deps-install` failure.",
         inputSchema: {
             type: "object",
             properties: {
