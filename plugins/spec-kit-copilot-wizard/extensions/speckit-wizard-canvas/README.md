@@ -267,15 +267,16 @@ before rerunning a phase. If the state still looks wrong, ask the agent to
 reconcile it against the files on disk and the pipeline you intended; the
 wizard cannot detect or undo the overwritten update automatically.
 
-**First open shows "Spec Kit Wizard cannot start" or an npm error like
+**The first-open recovery overlay reports a registry/network error such as
 `ERR_SSL_SSL/TLS_ALERT_HANDSHAKE_FAILURE`, `ECONNREFUSED`, `ETIMEDOUT`,
 or `403 Forbidden` against `registry.npmjs.org`.**
 
 The first time the canvas opens in a fresh clone or worktree it runs
 `npm install js-yaml` in the extension folder. If your machine can't
 reach the public npm registry — typically due to a corporate proxy,
-egress firewall, or TLS-inspecting appliance — that install fails and
-the wizard refuses to start. This is an npm reachability problem on the
+egress firewall, or TLS-inspecting appliance — and the install fails,
+the Wizard stays open with the recovery overlay. For those registry-reachability
+failures, this is an npm reachability problem on the
 host, not a wizard bug. `package-lock.json` doesn't help here: it only
 pins versions, npm still has to fetch packages from a registry.
 
