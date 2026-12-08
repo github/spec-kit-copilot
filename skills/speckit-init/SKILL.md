@@ -96,9 +96,6 @@ specify init <project-name> --integration copilot --integration-options="--skill
   *script-type* chooser still appears.) The CLI only auto-selects the OS default when
   stdin is genuinely non-interactive (e.g. a closed pipe), which you can't count on here,
   so this is the most common cause of `specify init` appearing to freeze.
-- Always pass both `--integration copilot` and `--integration-options="--skills"`;
-  the skills layout is what makes spec-kit commands (and later-added extensions)
-  show up as `SKILL.md` for Copilot.
 - After init, point the user at the generated skills under `.github/skills/` and the
   `.specify/` directory. Newly generated skills are picked up in the current Copilot
   session with **`/skills reload`**, and automatically on the next session start.
