@@ -1,8 +1,7 @@
 // Canvas actions for deps-error recovery.
 //
 // runNpmDiagnostics — dispatch a scripted prompt to the parent session so
-// the Copilot agent walks the diagnostic + repair checklist and calls the
-// existing `refreshEnvironment` action when done. Fire-and-forget — the
+// the Copilot agent walks the diagnostic + repair checklist. Fire-and-forget — the
 // action returns immediately; the agent's turn shows up in chat.
 //
 // Mirrors the shape of catalog.mjs actions and reuses the shared
