@@ -238,9 +238,7 @@ and **Continue**, plus **Retry install** when retry is available:
   to the Copilot agent (via the `runNpmDiagnostics` canvas action).
   The agent inspects `~/.npmrc`, asks about the user's approved
   internal feed / CA / proxy, proposes a minimal config change, and
-  retries the install. When it succeeds the agent calls
-  `refreshEnvironment`; the boot overlay picks up the new state and
-  animates through the remaining steps.
+  retries the install.
 - **Retry install** — re-runs `installDeps` on the same backend, so
   the same overlay progress + error classification pipeline covers the
   retry too.
