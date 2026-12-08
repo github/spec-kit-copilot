@@ -76,7 +76,7 @@ export function buildNpmDiagnosticPrompt({ extDir, errorCode, stderr = "", works
         "4. Based on the answer, propose the minimal `~/.npmrc` change (registry=, cafile=, https-proxy=, or a strict-ssl override as a last resort). Show the exact diff before applying.",
         "5. Apply the change with the user's confirmation.",
         `6. Retry the install with: \`cd "${extDir}" && npm install --omit=dev --no-audit --no-fund\``,
-        "7. If it succeeds, invoke the wizard's `refreshEnvironment` canvas action (canvasId `speckit-wizard`) so the diagnostic banner clears. If it fails again, capture the new stderr, re-classify, and continue the loop.",
+        "7. If it succeeds, ask the user to click Retry install in the Wizard if visible, or close and reopen the canvas otherwise, to recheck the dependency and clear the diagnostic banner. If it fails again, capture the new stderr, re-classify, and continue the loop.",
         "",
         "Constraints:",
         "- Never disable TLS certificate validation project-wide without the user's explicit consent.",
