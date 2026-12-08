@@ -159,8 +159,9 @@ accordingly. The extension registers **13 actions** across four groups:
 - `runNpmDiagnostics` — dispatch a scripted npm-diagnostic prompt to the
   parent session so the Copilot agent walks a checklist (inspect
   `~/.npmrc`, ask about the org's approved feed / CA / proxy, propose a
-  minimal config change, retry the install, call `refreshEnvironment`
-  when done). Wired to the "Diagnose and fix with the agent" button on
+  minimal config change, retry the install, then ask the user to select
+  **Retry install** if visible, or close and reopen the canvas otherwise).
+  Wired to the "Diagnose and fix with the agent" button on
   the boot overlay's deps-error card. See [First-open boot](#first-open-boot).
 
 **UI navigation (push state to a tab):**
