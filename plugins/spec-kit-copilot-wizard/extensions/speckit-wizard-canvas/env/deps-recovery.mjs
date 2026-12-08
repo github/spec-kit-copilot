@@ -5,8 +5,7 @@
 // walks in the parent chat session. It carries the extension folder path
 // so the agent doesn't have to guess where to install, the classified
 // error code so it knows what to attempt first, and a short stderr tail
-// as evidence. When the fix succeeds it must call the wizard's
-// `refreshEnvironment` canvas action so the diagnostic card clears.
+// as evidence.
 
 const CODE_HINTS = {
     TLS_HANDSHAKE:
