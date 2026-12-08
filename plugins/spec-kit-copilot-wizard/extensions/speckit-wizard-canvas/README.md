@@ -231,7 +231,8 @@ line under the row title, so users see progress instead of a blank
 
 If `npm install` fails (e.g. a corporate TLS-inspecting proxy blocks
 `registry.npmjs.org`), the deps-install row is replaced in-place with
-an error card classifying the failure and offering two buttons:
+an error card classifying the failure and offering **Diagnose and fix with the agent**
+and **Continue**, plus **Retry install** when retry is available:
 
 - **Diagnose and fix with the agent** — dispatches a scripted prompt
   to the Copilot agent (via the `runNpmDiagnostics` canvas action).
