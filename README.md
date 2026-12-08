@@ -249,7 +249,7 @@ spec-kit-copilot/
 │   └── spec-kit-copilot-wizard/
 │       ├── plugin.json      # Spec Kit Wizard canvas plugin manifest
 │       └── extensions/
-│           └── speckit-wizard/
+│           └── speckit-wizard-canvas/
 ├── spec-kit-presets/        # Spec Kit plumbing — consumed by `specify preset add`
 │   ├── README.md            # plumbing boundary note
 │   ├── catalog.json         # preset catalog (NOT the Copilot marketplace)
